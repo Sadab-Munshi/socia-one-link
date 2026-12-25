@@ -94,7 +94,71 @@
       }, true);
     }
   });
-</script></head> <body> <a class="skip-link" href="#top">Skip to content</a> <main class="wrap mx-auto flex min-h-dvh w-full max-w-[480px] flex-col gap-12 sm:gap-14 px-5 pb-[max(3rem,env(safe-area-inset-bottom))] pt-[max(1.75rem,env(safe-area-inset-top))]"> <!-- 1. Public opening: centred stamp, plain description --> <header id="top" class="text-center"> <div class="monogram arrive mx-auto"> <img src="/s-m.monogram.svg" alt="Sadab monogram" width="44" height="44" decoding="async"> </div> <h1 class="arrive mt-4 text-[clamp(1.5rem,6.6vw,2rem)]">What I write and build</h1> <p class="arrive mx-auto mt-3 max-w-[42ch] text-[1rem] leading-[1.55] text-muted"> I&#39;m Sadab. Start with my latest post, or try a project. </p> </header> <!-- 2. Blog --> <section id="blog" aria-labelledby="blog-heading" data-signature data-own> <h2 id="blog-heading" class="text-[1.5rem]">Latest blog</h2> <a class="group mt-5 block" href="https://www.sadabmunshi.me/blog/end-of-the-romantic-era-of-mathematics" target="_blank" rel="noopener noreferrer"> <!-- Original 16:9 title card, live WebP from sadabmunshi.me, shown as-is. --> <div class="bg-surface p-2.5"> <img src="https://www.sadabmunshi.me/images/blog/end-of-the-romantic-era-of-mathematics.webp" alt="" width="640" height="360" loading="eager" decoding="async" class="aspect-video w-full object-cover"> </div> <p class="mt-5 text-[0.8125rem] text-muted">Dec 18, 2026</p> <h3 class="mt-1.5 text-[1.1875rem] transition-colors duration-200 group-hover:text-accent"> The End of the Romantic Era of Mathematics? </h3> <p class="mt-2 max-w-[46ch] text-[0.9375rem] leading-relaxed text-muted"> Terence Tao on math after the age of heroes. </p> </a> <div class="mt-2 flex"> <a class="text-link inline-flex min-h-[44px] items-center text-[0.9375rem] font-medium" href="https://www.sadabmunshi.me/blog" target="_blank" rel="noopener noreferrer">
+</script><style>
+  .blog-img-wrap {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    overflow: hidden;
+    background: #efefec;
+  }
+  .blog-img-skeleton {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      #efefec 0%,
+      #efefec 35%,
+      #f8f8f6 50%,
+      #efefec 65%,
+      #efefec 100%
+    );
+    background-size: 220% 100%;
+    animation: blogShimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    transition: opacity 0.45s ease;
+    pointer-events: none;
+  }
+  .blog-img-wrap.is-loaded .blog-img-skeleton,
+  .blog-img-wrap.is-error .blog-img-skeleton {
+    opacity: 0;
+    animation: none;
+  }
+  .blog-img-wrap img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.015);
+    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .blog-img-wrap.is-loaded img {
+    opacity: 1;
+    transform: scale(1);
+  }
+  @keyframes blogShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .blog-img-skeleton { animation: none; }
+    .blog-img-wrap img { transition: opacity 0.2s ease; transform: none; }
+  }
+</style></head> <body> <a class="skip-link" href="#top">Skip to content</a> <main class="wrap mx-auto flex min-h-dvh w-full max-w-[480px] flex-col gap-12 sm:gap-14 px-5 pb-[max(3rem,env(safe-area-inset-bottom))] pt-[max(1.75rem,env(safe-area-inset-top))]"> <!-- 1. Public opening: centred stamp, plain description --> <header id="top" class="text-center"> <div class="monogram arrive mx-auto"> <img src="/s-m.monogram.svg" alt="Sadab monogram" width="44" height="44" decoding="async"> </div> <h1 class="arrive mt-4 text-[clamp(1.5rem,6.6vw,2rem)]">What I write and build</h1> <p class="arrive mx-auto mt-3 max-w-[42ch] text-[1rem] leading-[1.55] text-muted"> I&#39;m Sadab. Start with my latest post, or try a project. </p> </header> <!-- 2. Blog --> <section id="blog" aria-labelledby="blog-heading" data-signature data-own> <h2 id="blog-heading" class="text-[1.5rem]">Latest blog</h2> <a class="group mt-5 block" href="https://www.sadabmunshi.me/blog/end-of-the-romantic-era-of-mathematics" target="_blank" rel="noopener noreferrer"> <!-- Original 16:9 title card, live WebP from sadabmunshi.me, shown as-is. --> <div class="bg-surface p-2.5"> <div class="blog-img-wrap" id="blog-img-wrap"> <div class="blog-img-skeleton" aria-hidden="true"></div> <img id="blog-card-img" src="https://www.sadabmunshi.me/images/blog/end-of-the-romantic-era-of-mathematics.webp" alt="" width="640" height="360" loading="eager" decoding="async" class="aspect-video w-full object-cover"> </div> </div><script>
+  (function() {
+    var wrap = document.getElementById('blog-img-wrap');
+    var img = document.getElementById('blog-card-img');
+    if (!wrap || !img) return;
+    function done() { wrap.classList.add('is-loaded'); }
+    function fail() { wrap.classList.add('is-error'); }
+    if (img.complete) {
+      img.naturalWidth > 0 ? done() : fail();
+    } else {
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', fail, { once: true });
+    }
+  })();
+</script> <p class="mt-5 text-[0.8125rem] text-muted">Dec 18, 2026</p> <h3 class="mt-1.5 text-[1.1875rem] transition-colors duration-200 group-hover:text-accent"> The End of the Romantic Era of Mathematics? </h3> <p class="mt-2 max-w-[46ch] text-[0.9375rem] leading-relaxed text-muted"> Terence Tao on math after the age of heroes. </p> </a> <div class="mt-2 flex"> <a class="text-link inline-flex min-h-[44px] items-center text-[0.9375rem] font-medium" href="https://www.sadabmunshi.me/blog" target="_blank" rel="noopener noreferrer">
 Read all posts
 </a> </div> </section> <!-- 3. Featured project --> <section id="project" aria-labelledby="project-heading"> <h2 id="project-heading" class="text-[1.5rem]">Project</h2> <div class="project-box mt-5"> <div class="project-image"> <img src="/images/finflow-preview.jpg" alt="FinFlow product preview" width="1920" height="1166" loading="eager" decoding="async" class="aspect-[1920/1166] w-full object-cover"> </div> <div class="mt-6"> <p class="text-[0.9375rem] leading-[1.6] text-muted"> A Personal Finance Management System that categorizes spending and forecasts future expenses. Built to help users understand where their money actually goes and manage spending better through clear, meaningful insights. </p> <a class="ts-button ts-button-wide ts-button-curved mt-6" href="https://app.sadabmunshi.me/" target="_blank" rel="noopener noreferrer">
 View FinFlow </a> </div> </div> <div class="mt-2 flex"> <a class="text-link inline-flex min-h-[44px] items-center text-[0.9375rem] font-medium" href="https://www.sadabmunshi.me" target="_blank" rel="noopener noreferrer">
